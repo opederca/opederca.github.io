@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -19,11 +18,7 @@
     }
 
     * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 100px;
-    }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 
     body {
       margin: 0;
@@ -36,7 +31,6 @@
     }
 
     a { color: inherit; }
-
     a:focus-visible, button:focus-visible {
       outline: 3px solid var(--pastel);
       outline-offset: 4px;
@@ -379,6 +373,13 @@
       margin: 0 0 20px;
     }
 
+    .section-intro {
+      max-width: 710px;
+      font-size: 16px;
+      line-height: 1.85;
+      color: rgba(0,0,0,.68);
+    }
+
     /* ABOUT */
 
     .about {
@@ -442,15 +443,6 @@
       color: rgba(0,0,0,.61);
     }
 
-    .skill-example {
-      display: block;
-      margin-top: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--regal);
-      text-underline-offset: 3px;
-    }
-
     /* PROJECTS */
 
     .projects {
@@ -459,9 +451,7 @@
       padding-block: 84px;
     }
 
-    .projects .section-kicker {
-      color: var(--pastel);
-    }
+    .projects .section-kicker { color: var(--pastel); }
 
     .projects-copy {
       max-width: 580px;
@@ -470,9 +460,11 @@
       color: rgba(248,249,252,.80);
     }
 
+    .projects-layout { display: block; }
+
     .project-grid {
       display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 15px;
       margin-top: 34px;
     }
@@ -518,9 +510,7 @@
       margin: 0 0 22px;
     }
 
-    .project-card li + li {
-      margin-top: 7px;
-    }
+    .project-card li + li { margin-top: 7px; }
 
     .project-tags {
       margin-top: auto;
@@ -538,6 +528,24 @@
       font-weight: 700;
     }
 
+    .skill-example {
+      display: block;
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--regal);
+      text-underline-offset: 3px;
+    }
+
+    .contact-email {
+      color: var(--pastel);
+      font-size: 14px;
+      overflow-wrap: anywhere;
+      margin: 20px 0 0;
+    }
+
+    .contact-email a { text-underline-offset: 3px; }
+
     .projects-link {
       display: inline-flex;
       gap: 9px;
@@ -548,9 +556,7 @@
       margin-top: 23px;
     }
 
-    .projects-link:hover {
-      text-decoration: underline;
-    }
+    .projects-link:hover { text-decoration: underline; }
 
     /* CONTACT */
 
@@ -575,10 +581,7 @@
     }
 
     .contact-inner { position: relative; }
-
-    .contact .section-kicker {
-      color: var(--pastel);
-    }
+    .contact .section-kicker { color: var(--pastel); }
 
     .contact-links {
       display: flex;
@@ -587,7 +590,8 @@
       margin-top: 28px;
     }
 
-    .contact-links a {
+    .contact-links a,
+    .contact-links button {
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -600,7 +604,16 @@
       font-weight: 650;
     }
 
-    .contact-links a:hover {
+    .contact-links button {
+      font-family: inherit;
+      background: transparent;
+      cursor: pointer;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .contact-links a:hover,
+    .contact-links button:hover {
       background: rgba(176,198,212,.12);
     }
 
@@ -618,10 +631,7 @@
       .nav-links { gap: 14px; }
       .hero-grid { gap: 40px; }
       .about-grid { gap: 35px; }
-
-      .project-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-      }
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (min-width: 761px) and (max-width: 880px) {
@@ -672,10 +682,12 @@
 
       .visual-main { inset: 18% 26%; }
       .visual-initials { font-size: 70px; }
+
       .hero-bottom { gap: 9px 24px; }
       .section { padding-block: 70px; }
 
-      .about-grid {
+      .about-grid,
+      .projects-layout {
         grid-template-columns: 1fr;
         gap: 19px;
       }
@@ -684,25 +696,18 @@
         grid-template-columns: repeat(2,minmax(0,1fr));
       }
 
-      .project-grid {
-        grid-template-columns: 1fr;
-      }
-
+      .project-grid { grid-template-columns: 1fr; }
       .projects { padding-block: 70px; }
       .footer { margin-top: 60px; }
     }
 
     @media (max-width: 520px) {
-      h1 { font-size: clamp(42px,12vw,57px); }
+      h1 { font-size: clamp(42px, 12vw, 57px); }
       .hero-visual { aspect-ratio: 1.35; }
       .hero-actions .btn { width: 100%; }
       .skill-grid { grid-template-columns: 1fr; }
       .skill-card { min-height: 0; }
-
-      .contact-links a {
-        width: 100%;
-        overflow-wrap: anywhere;
-      }
+      .contact-links a, .contact-links button { width: 100%; overflow-wrap: anywhere; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -713,12 +718,9 @@
 </head>
 
 <body>
-
   <!-- NAVIGATION -->
-
   <header class="topbar">
     <div class="container nav">
-
       <a class="brand" href="#top">
         <span class="brand-mark">CO.</span>
         <span class="brand-label">Carlos Opeder</span>
@@ -737,25 +739,18 @@
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
-
-        <a class="nav-resume"
-           href="./resume.pdf"
-           target="_blank"
-           rel="noopener noreferrer">
+        <a class="nav-resume" href="./resume.pdf" target="_blank" rel="noopener noreferrer">
           Resume ↗
         </a>
       </nav>
-
     </div>
   </header>
 
   <main id="top">
 
     <!-- HOME -->
-
     <section class="hero">
       <div class="container hero-grid">
-
         <div>
           <div class="eyebrow">
             <span class="dot"></span>
@@ -766,36 +761,28 @@
 
           <p class="hero-lead">
             I'm a Computer Science and Systems student at
-            the University of Washington Tacoma, interested
-            in software engineering, backend development,
-            and problem-solving. I'm building a foundation
-            in Java through academic projects.
+            the University of Washington Tacoma, interested in software
+            engineering, backend development, and problem-solving.
+            I'm building a foundation in Java through academic projects.
           </p>
 
           <div class="hero-actions">
-
             <a class="btn btn-primary" href="#projects">
               Explore my work →
             </a>
-
             <a class="btn btn-secondary"
-               href="./resume.pdf"
-               download="Carlos_Opeder_Resume.pdf">
+               href="./resume.pdf" download="Carlos_Opeder_Resume.pdf">
               Download resume ↓
             </a>
-
             <a class="btn btn-secondary"
                href="https://www.linkedin.com/in/carlos-opeder"
-               target="_blank"
-               rel="noopener noreferrer">
+               target="_blank" rel="noopener noreferrer">
               LinkedIn ↗
             </a>
-
           </div>
         </div>
 
         <div class="hero-visual" aria-hidden="true">
-
           <div class="visual-top">
             <span>PROFILE</span>
             <span>● ○ ○</span>
@@ -811,35 +798,28 @@
             <span>UW TACOMA<br>COMPUTER SCIENCE</span>
             <span>CLASS OF<br>2028</span>
           </div>
-
         </div>
       </div>
 
       <div class="container hero-bottom">
-
         <span>
           <i class="mini-square"></i>
           <b>Based in</b> Washington
         </span>
-
         <span>
           <i class="mini-square"></i>
           <b>Focused on</b> Software Engineering
         </span>
-
         <span>
           <i class="mini-square"></i>
           <b>Open to</b> Internship Opportunities
         </span>
-
       </div>
     </section>
 
     <!-- ABOUT -->
-
     <section class="section about" id="about">
       <div class="container about-grid">
-
         <div>
           <p class="section-kicker">01 / About</p>
           <h2 class="section-title">
@@ -848,314 +828,155 @@
         </div>
 
         <div class="about-copy">
-
           <p>
-            I'm pursuing a Bachelor of Arts in Computer
-            Science and Systems with a minor in Technical
-            Communication at the University of Washington
-            Tacoma. I expect to graduate in June 2028.
+            I'm pursuing a Bachelor of Arts in Computer Science and Systems
+            with a minor in Technical Communication at the University of
+            Washington Tacoma. I expect to graduate in June 2028.
           </p>
-
           <p>
-            What interests me most about software engineering
-            is the ability to turn an idea into something real
-            and functional. I enjoy creating applications and
-            small tools that can simplify everyday tasks.
-            Through my coursework, I've developed a foundation
-            in Java, object-oriented programming, and unit
-            testing, while personal projects have introduced
-            me to JavaScript, HTML, CSS, and web development.
+            What interests me most about software engineering is the ability
+            to turn an idea into something real and functional. I enjoy
+            creating applications and small tools that can simplify everyday
+            tasks. Through my coursework, I've developed a foundation in Java,
+            object-oriented programming, and unit testing, while personal projects
+            have introduced me to JavaScript, HTML, CSS, and web development.
           </p>
-
           <p>
-            My goal is to continue strengthening my programming
-            skills, particularly in backend development,
-            and gain hands-on experience through internships
-            where I can apply what I've learned, collaborate
-            with others, and explore different areas of
-            software engineering.
+            My goal is to continue strengthening my programming skills,
+            particularly in backend development, and gain hands-on experience
+            through internships where I can apply what I've learned, collaborate
+            with others, and explore different areas of software engineering.
           </p>
-
         </div>
       </div>
     </section>
 
     <!-- SKILLS -->
-
     <section class="section skills" id="skills">
       <div class="container">
-
         <p class="section-kicker">02 / Capabilities</p>
         <h2 class="section-title">Skills &amp; tools</h2>
 
         <div class="skill-grid">
-
           <article class="skill-card">
             <span class="skill-index">01 — LANGUAGE</span>
-
             <h3>Java</h3>
-
-            <p>
-              Class design, application logic, and
-              problem-solving through academic
-              programming projects.
-            </p>
-
-            <a class="skill-example" href="#bookstore-cart">
-              Applied in: Bookstore Shopping Cart →
-            </a>
+            <p>Class design, application logic, and problem-solving through academic programming projects.</p>
+            <a class="skill-example" href="#bookstore-cart">Applied in: Bookstore Shopping Cart →</a>
           </article>
 
           <article class="skill-card">
             <span class="skill-index">02 — CONCEPTS</span>
-
             <h3>Object-Oriented Programming</h3>
-
-            <p>
-              Abstract classes, inheritance, interfaces,
-              method overriding, and reusable methods.
-            </p>
-
-            <a class="skill-example" href="#shape-hierarchy">
-              Applied in: Java Shape Hierarchy →
-            </a>
+            <p>Abstract classes, inheritance, interfaces, method overriding, and reusable methods.</p>
+            <a class="skill-example" href="#shape-hierarchy">Applied in: Java Shape Hierarchy →</a>
           </article>
 
           <article class="skill-card">
             <span class="skill-index">03 — TESTING</span>
-
             <h3>JUnit 5</h3>
-
-            <p>
-              Unit testing for Java application logic,
-              including pricing, order behavior,
-              and validation.
-            </p>
-
-            <a class="skill-example" href="#bookstore-cart">
-              Applied in: Bookstore Shopping Cart →
-            </a>
+            <p>Unit testing for Java application logic, including pricing, order behavior, and validation.</p>
+            <a class="skill-example" href="#bookstore-cart">Applied in: Bookstore Shopping Cart →</a>
           </article>
 
           <article class="skill-card">
-            <span class="skill-index">
-              04 — DEVELOPMENT TOOLS
-            </span>
-
+            <span class="skill-index">04 — DEVELOPMENT TOOLS</span>
             <h3>IntelliJ IDEA</h3>
-
-            <p>
-              Writing, organizing, running, and debugging
-              Java code throughout my coursework.
-            </p>
-
-            <a class="skill-example" href="#projects">
-              Examples: Java coursework →
-            </a>
+            <p>Writing, organizing, running, and debugging Java code throughout my coursework.</p>
+            <a class="skill-example" href="#projects">Examples: Java coursework →</a>
           </article>
 
           <article class="skill-card">
             <span class="skill-index">05 — CODE QUALITY</span>
-
             <h3>Checkstyle, PMD &amp; SpotBugs</h3>
-
-            <p>
-              Checking Java code for style, potential
-              defects, and maintainability issues.
-            </p>
-
-            <a class="skill-example" href="#shape-hierarchy">
-              Applied in: Java Shape Hierarchy →
-            </a>
+            <p>Checking Java code for style, potential defects, and maintainability issues.</p>
+            <a class="skill-example" href="#shape-hierarchy">Applied in: Java Shape Hierarchy →</a>
           </article>
 
           <article class="skill-card">
             <span class="skill-index">06 — INTRODUCTORY</span>
-
             <h3>Web Development</h3>
-
-            <p>
-              Foundational exposure to HTML, CSS,
-              and JavaScript through personal projects.
-            </p>
-
-            <a class="skill-example" href="#top">
-              Example: This portfolio website →
-            </a>
+            <p>Foundational exposure to HTML, CSS, and JavaScript through personal projects.</p>
+            <a class="skill-example" href="#top">Example: This portfolio website →</a>
           </article>
-
         </div>
       </div>
     </section>
 
     <!-- PROJECTS -->
-
     <section class="projects" id="projects">
-      <div class="container">
-
+      <div class="container projects-layout">
         <p class="section-kicker">03 / Portfolio</p>
         <h2 class="section-title">Selected projects</h2>
-
         <p class="projects-copy">
-          Coursework projects from my Computer Science
-          and Systems program that demonstrate how I apply
-          Java, object-oriented programming, testing,
-          and problem-solving in practice.
+          Coursework projects from my Computer Science and Systems program
+          that demonstrate how I apply Java, object-oriented programming,
+          testing, and problem-solving in practice.
         </p>
 
         <div class="project-grid">
-
-          <!-- PROJECT 1 -->
-
           <article class="project-card" id="road-rage">
-
-            <div class="project-meta">
-              01 / Coursework · Nov 2026
-            </div>
-
+            <div class="project-meta">01 / Coursework · Nov 2026</div>
             <h3>Road Rage Traffic Simulation</h3>
-
-            <p>
-              Implemented vehicle behavior within an
-              instructor-provided Java Swing traffic simulation.
-            </p>
-
+            <p>Implemented vehicle behavior within an instructor-provided Java Swing traffic simulation.</p>
             <ul>
-              <li>
-                Implemented movement, traffic-light,
-                collision, and reset logic across
-                six vehicle subclasses.
-              </li>
-
-              <li>
-                Used an abstract parent class and
-                reusable methods to reduce duplicated code.
-              </li>
-
-              <li>
-                Handled collision rules using death-time
-                comparisons rather than type checks.
-              </li>
+              <li>Implemented movement, traffic-light, collision, and reset logic across six vehicle subclasses.</li>
+              <li>Used an abstract parent class and reusable methods to reduce duplicated code.</li>
+              <li>Handled collision rules using death-time comparisons rather than type checks.</li>
             </ul>
-
             <div class="project-tags">
-              <span>Java</span>
-              <span>OOP</span>
-              <span>Swing</span>
-              <span>JUnit 5</span>
+              <span>Java</span><span>OOP</span><span>Swing</span><span>JUnit 5</span>
             </div>
-
           </article>
-
-          <!-- PROJECT 2 -->
 
           <article class="project-card" id="bookstore-cart">
-
-            <div class="project-meta">
-              02 / Coursework · Oct 2026
-            </div>
-
+            <div class="project-meta">02 / Coursework · Oct 2026</div>
             <h3>Java Bookstore Shopping Cart</h3>
-
-            <p>
-              Developed shopping cart logic for managing
-              bookstore items, orders, and pricing.
-            </p>
-
+            <p>Developed shopping cart logic for managing bookstore items, orders, and pricing.</p>
             <ul>
-              <li>
-                Created Item, ItemOrder, and Cart classes
-                to manage and update orders.
-              </li>
-
-              <li>
-                Used BigDecimal for accurate prices,
-                bulk discounts, and membership pricing.
-              </li>
-
-              <li>
-                Wrote JUnit 5 tests covering cart behavior,
-                pricing, and validation.
-              </li>
+              <li>Created Item, ItemOrder, and Cart classes to manage and update orders.</li>
+              <li>Used BigDecimal for accurate prices, bulk discounts, and membership pricing.</li>
+              <li>Wrote JUnit 5 tests covering cart behavior, pricing, and validation.</li>
             </ul>
-
             <div class="project-tags">
-              <span>Java</span>
-              <span>BigDecimal</span>
-              <span>OOP</span>
-              <span>JUnit 5</span>
+              <span>Java</span><span>BigDecimal</span><span>OOP</span><span>JUnit 5</span>
             </div>
-
           </article>
-
-          <!-- PROJECT 3 -->
 
           <article class="project-card" id="shape-hierarchy">
-
-            <div class="project-meta">
-              03 / Coursework · Oct 2026
-            </div>
-
+            <div class="project-meta">03 / Coursework · Oct 2026</div>
             <h3>Java Shape Hierarchy</h3>
-
-            <p>
-              Built a hierarchy of shape classes using
-              object-oriented programming principles.
-            </p>
-
+            <p>Built a hierarchy of shape classes using object-oriented programming principles.</p>
             <ul>
-              <li>
-                Applied abstract classes, inheritance,
-                interfaces, and method overriding.
-              </li>
-
-              <li>
-                Implemented area calculations, object
-                comparisons, and ArrayList sorting.
-              </li>
-
-              <li>
-                Checked code using Checkstyle,
-                PMD, and SpotBugs.
-              </li>
+              <li>Applied abstract classes, inheritance, interfaces, and method overriding.</li>
+              <li>Implemented area calculations, object comparisons, and ArrayList sorting.</li>
+              <li>Checked code using Checkstyle, PMD, and SpotBugs.</li>
             </ul>
-
             <div class="project-tags">
-              <span>Java</span>
-              <span>OOP</span>
-              <span>Collections</span>
-              <span>Code Quality</span>
+              <span>Java</span><span>OOP</span><span>Collections</span><span>Code Quality</span>
             </div>
-
           </article>
-
         </div>
 
-        <a class="projects-link"
-           href="https://github.com/opederca"
-           target="_blank"
-           rel="noopener noreferrer">
-          Visit my GitHub ↗
-        </a>
-
+        <a class="projects-link" href="https://github.com/opederca"
+           target="_blank" rel="noopener noreferrer">Visit my GitHub ↗</a>
       </div>
     </section>
 
     <!-- CONTACT -->
-
     <section class="contact" id="contact">
       <div class="container contact-inner">
-
         <p class="section-kicker">04 / Contact</p>
         <h2 class="section-title">Contact</h2>
 
         <div class="contact-links">
-
-          <a <a href="mailto:opedercarlosba@gmail.com"
-                id="copy-email"
-                title="Click to copy email address">
-                ✉ opedercarlosba@gmail.com
-          </a>
+          <button type="button" id="copy-email"
+                  title="Click to copy email address"
+                  aria-label="Copy email address: opedercarlosba@gmail.com">
+            <span aria-hidden="true">⧉</span>
+            <span id="email-address">opedercarlosba@gmail.com</span>
+          </button>
+          <span id="copy-status" role="status" style="position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;"></span>
 
           <a href="https://www.linkedin.com/in/carlos-opeder"
              target="_blank"
@@ -1174,53 +995,34 @@
              rel="noopener noreferrer">
             View resume ↗
           </a>
-
-          <a href="./resume.pdf"
-             download="Carlos_Opeder_Resume.pdf">
+          <a href="./resume.pdf" download="Carlos_Opeder_Resume.pdf">
             Download resume (PDF) ↓
           </a>
-
         </div>
 
         <footer class="footer">
           © <span id="year">2026</span> Carlos Opeder
         </footer>
-
       </div>
     </section>
 
   </main>
-
-  <!-- JAVASCRIPT -->
 
   <script>
     const toggle = document.querySelector(".nav-toggle");
     const nav = document.getElementById("site-navigation");
 
     if (toggle && nav) {
-
       const closeMenu = () => {
         nav.classList.remove("is-open");
         toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute(
-          "aria-label",
-          "Open navigation menu"
-        );
+        toggle.setAttribute("aria-label", "Open navigation menu");
       };
 
       toggle.addEventListener("click", () => {
         const open = nav.classList.toggle("is-open");
-
-        toggle.setAttribute(
-          "aria-expanded",
-          String(open)
-        );
-
-        toggle.setAttribute(
-          "aria-label",
-          open ? "Close navigation menu"
-               : "Open navigation menu"
-        );
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
       });
 
       nav.querySelectorAll("a").forEach(link => {
@@ -1230,32 +1032,40 @@
       document.addEventListener("keydown", event => {
         if (event.key === "Escape") closeMenu();
       });
-
     }
 
     document.getElementById("year").textContent =
       new Date().getFullYear();
+
+    // Copy the email address without opening any links or apps.
     const emailButton = document.getElementById("copy-email");
-let copyTimeout;
+    const emailLabel = document.getElementById("email-address");
+    const copyStatus = document.getElementById("copy-status");
+    const emailAddress = emailLabel.textContent.trim();
+    let copyTimeout;
 
-emailButton.addEventListener("click", async (event) => {
-  event.preventDefault();
-
-  try {
-    await navigator.clipboard.writeText("opedercarlosba@gmail.com");
-
-    emailButton.textContent = "✓ Copied!";
-    clearTimeout(copyTimeout);
-
-    copyTimeout = setTimeout(() => {
-      emailButton.textContent = "✉ opedercarlosba@gmail.com";
-    }, 2000);
-
-  } catch {
-    window.location.href = emailButton.href;
-  }
-});
+    emailButton.addEventListener("click", async () => {
+      clearTimeout(copyTimeout);
+      try {
+        await navigator.clipboard.writeText(emailAddress);
+        emailLabel.textContent = "✓ Copied!";
+        copyStatus.textContent = "Email address copied to clipboard.";
+        copyTimeout = setTimeout(() => {
+          emailLabel.textContent = emailAddress;
+          copyStatus.textContent = "";
+        }, 2000);
+      } catch {
+        emailLabel.textContent = emailAddress;
+        copyStatus.textContent = "Automatic copying is unavailable. Copy the selected address manually.";
+        const selection = window.getSelection();
+        if (selection) {
+          const range = document.createRange();
+          range.selectNodeContents(emailLabel);
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+      }
+    });
   </script>
-
 </body>
 </html>
