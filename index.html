@@ -1235,6 +1235,26 @@
 
     document.getElementById("year").textContent =
       new Date().getFullYear();
+    const emailButton = document.getElementById("copy-email");
+let copyTimeout;
+
+emailButton.addEventListener("click", async (event) => {
+  event.preventDefault();
+
+  try {
+    await navigator.clipboard.writeText("opedercarlosba@gmail.com");
+
+    emailButton.textContent = "✓ Copied!";
+    clearTimeout(copyTimeout);
+
+    copyTimeout = setTimeout(() => {
+      emailButton.textContent = "✉ opedercarlosba@gmail.com";
+    }, 2000);
+
+  } catch {
+    window.location.href = emailButton.href;
+  }
+});
   </script>
 
 </body>
